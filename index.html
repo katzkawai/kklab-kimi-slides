@@ -391,7 +391,11 @@
       center: true,
       hash: true,
       slideNumber: 'c/t',
-      transition: 'slide'
+      transition: 'slide',
+      // 自動進行: 10秒ごと。矢印キー等で手動操作すると自動進行は停止する
+      autoSlide: 10000,
+      autoSlideStoppable: true,
+      loop: true
     });
   </script>
 </body>
