@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>名古屋観光ガイド | Nagoya Travel Guide</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== 基本設定（1280x720 のスライド座標に収まるよう予算管理） ===== */
+    :root {
+      --r-main-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      --r-heading-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      --r-main-font-size: 28px;
+      --r-main-color: #263238;
+      --r-heading-color: #143d33;
+      --r-link-color: #0e7c66;
+      --r-heading1-size: 2.2em;
+      --r-heading2-size: 1.5em;
+      --accent: #c9a227;   /* 金鯱ゴールド */
+      --deep: #143d33;     /* 深緑 */
+    }
+
+    .reveal { font-weight: 400; }
+    .reveal .slides section { text-align: left; }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .reveal h2 {
+      margin: 0 0 14px 0;
+      padding-bottom: 10px;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    /* 見出し上の小さなエリアタグ */
+    .kicker {
+      display: inline-block;
+      font-size: 0.62em;
+      font-weight: 700;
+      color: #fff;
+      background: var(--deep);
+      border-radius: 999px;
+      padding: 4px 18px;
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== 2カラムレイアウト（画像+本文） ===== */
+    .cols { display: flex; gap: 36px; align-items: center; }
+    .cols .imgbox { flex: 0 0 46%; }
+    .cols .imgbox img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(20, 61, 51, 0.25);
+      margin: 0;
+      border: none;
+      background: #dfe6e4;
+    }
+    .cols .imgbox img.tall { height: 430px; }  /* 縦長写真用 */
+    .cols .txt { flex: 1; min-width: 0; }
+
+    /* 箇条書き：コンパクトに */
+    .reveal ul { margin: 0 0 0 1.1em; }
+    .reveal ul li { margin: 0.35em 0; line-height: 1.45; }
+    .reveal ul li::marker { color: var(--accent); }
+    .txt ul { font-size: 0.86em; }
+
+    /* フッターのアクセス行 */
+    .access {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 2px solid #d8e0de;
+      font-size: 0.62em;
+      color: #4f6360;
+      line-height: 1.4;
+    }
+    .access .label {
+      font-weight: 700;
+      color: var(--deep);
+      margin-right: 0.6em;
+    }
+
+    /* ===== タイトルスライド ===== */
+    .title-box {
+      display: inline-block;
+      background: rgba(10, 28, 24, 0.72);
+      border-radius: 18px;
+      padding: 34px 48px;
+      text-align: center;
+    }
+    .title-box h1 {
+      color: #fff;
+      font-size: 2.1em;
+      margin: 0 0 10px 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .title-box h1 .gold { color: var(--accent); }
+    .title-box p {
+      color: #e8f0ed;
+      font-size: 0.85em;
+      margin: 0;
+      letter-spacing: 0.12em;
+    }
+
+    /* ===== イントロ／アクセス／まとめ ===== */
+    .lead { font-size: 0.9em; line-height: 1.5; }
+    .big-list li { margin: 0.5em 0; }
+    .note { font-size: 0.62em; color: #5b6f6b; margin-top: 18px; }
+
+    .access-cards { display: flex; gap: 28px; }
+    .access-cards .card {
+      flex: 1;
+      background: #f2f6f4;
+      border: 1px solid #d8e0de;
+      border-left: 8px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .access-cards .card h3 {
+      font-size: 0.95em;
+      margin: 0 0 10px 0;
+      color: var(--deep);
+    }
+    .access-cards .card p { font-size: 0.72em; line-height: 1.5; margin: 0; }
+
+    /* ===== クレジット ===== */
+    .credits { font-size: 0.5em; line-height: 1.7; color: #455a56; columns: 2; column-gap: 40px; }
+    .credits p { margin: 0 0 4px 0; }
+    .credits .lic { color: #8aa39d; }
+
+    .reveal .progress { color: var(--accent); height: 5px; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 1. タイトル -->
+      <section data-background-image="images/nagoya-castle.jpg" data-background-size="cover" data-background-position="center 30%">
+        <div class="title-box">
+          <h1>名古屋<span class="gold">観光</span>ガイド</h1>
+          <p>歴史・グルメ・ものづくり ― 日本第4の都市をめぐる</p>
+        </div>
+      </section>
+
+      <!-- 2. 名古屋ってどんな街？ -->
+      <section>
+        <span class="kicker">はじめに</span>
+        <h2>名古屋ってどんな街？</h2>
+        <ul class="lead big-list">
+          <li>愛知県の県庁所在地。人口 約230万人を抱える<strong>日本第4の都市</strong></li>
+          <li>東京と大阪のほぼ中間に位置し、東海道新幹線の要所</li>
+          <li>織田信長・豊臣秀吉・徳川家康「三英傑」ゆかりの地</li>
+          <li>江戸時代は尾張徳川家の城下町として繁栄</li>
+          <li>現在は自動車・航空機産業など「ものづくり」の中心地</li>
+        </ul>
+      </section>
+
+      <!-- 3. 名古屋城 -->
+      <section>
+        <span class="kicker">中区 | 歴史</span>
+        <h2>名古屋城</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/nagoya-castle.jpg" alt="名古屋城 天守"></div>
+          <div class="txt">
+            <ul>
+              <li>1612年、徳川家康の命により築城</li>
+              <li>天守の屋根に輝く「金のしゃちほこ」は名古屋の象徴</li>
+              <li>2018年に復元公開された本丸御殿の豪華な障壁画は必見</li>
+              <li>天守の木造復元プロジェクトが進行中</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>地下鉄名城線「市役所」駅 徒歩7分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 熱田神宮 -->
+      <section>
+        <span class="kicker">熱田区 | 神社</span>
+        <h2>熱田神宮</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/atsuta-jingu.jpg" alt="熱田神宮 本宮"></div>
+          <div class="txt">
+            <ul>
+              <li>三種の神器の一つ「草薙剣（くさなぎのつるぎ）」を祀る格式高い神社</li>
+              <li>創建は約1,900年前と伝わる</li>
+              <li>織田信長ゆかりの「信長塀」が残る</li>
+              <li>樹齢千年超とされる大楠など、緑豊かな境内は都会のオアシス</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>名鉄「神宮前」駅 徒歩3分 / JR「熱田」駅 徒歩8分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 大須 -->
+      <section>
+        <span class="kicker">中区 | 寺・商店街</span>
+        <h2>大須観音・大須商店街</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/osu-kannon.jpg" alt="大須観音 本堂"></div>
+          <div class="txt">
+            <ul>
+              <li>真っ赤な本堂が目印の古刹。1612年に現在地へ移転</li>
+              <li>門前に広がる商店街には約1,200もの店舗が集結</li>
+              <li>古着・家電・食べ歩きグルメまで「何でもあり」の活気</li>
+              <li>毎月18日・28日の縁日には骨董市も開催</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>地下鉄鶴舞線「大須観音」駅 徒歩2分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 名古屋市科学館 -->
+      <section>
+        <span class="kicker">栄・白川公園 | ミュージアム</span>
+        <h2>名古屋市科学館</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/science-museum.jpg" alt="名古屋市科学館とプラネタリウムドーム"></div>
+          <div class="txt">
+            <ul>
+              <li>世界最大級のプラネタリウム「Brother Earth」（ドーム内径35m）</li>
+              <li>−30℃の極寒体験、高さ9mの竜巻ラボなど体験型展示が充実</li>
+              <li>巨大な銀の球体は白川公園のランドマーク</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>地下鉄「伏見」駅 徒歩5分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. リニア・鉄道館 -->
+      <section>
+        <span class="kicker">金城ふ頭 | ミュージアム</span>
+        <h2>リニア・鉄道館</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/railway-park.jpg" alt="リニア・鉄道館に展示されるN700系新幹線"></div>
+          <div class="txt">
+            <ul>
+              <li>JR東海の鉄道博物館。新幹線から在来線まで実車39両を展示</li>
+              <li>超電導リニアの試験車両やN700系に間近で迫れる</li>
+              <li>運転シミュレータや大ジオラマも人気</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>あおなみ線「金城ふ頭」駅 徒歩2分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 名古屋港水族館 -->
+      <section>
+        <span class="kicker">名古屋港 | 水族館</span>
+        <h2>名古屋港水族館</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/aquarium.jpg" alt="名古屋港水族館 外観"></div>
+          <div class="txt">
+            <ul>
+              <li>日本でも数少ない「シャチ」に会える水族館</li>
+              <li>日本最大級の屋外プールで行われるイルカショーは圧巻</li>
+              <li>ペンギンやウミガメなど約500種の海の仲間に出会える</li>
+              <li>南極観測船ふじの見学もあわせて楽しみたい</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>地下鉄名港線「名古屋港」駅 徒歩5分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 徳川園 -->
+      <section>
+        <span class="kicker">東区 | 日本庭園</span>
+        <h2>徳川園</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/tokugawaen.jpg" alt="徳川園 龍仙湖"></div>
+          <div class="txt">
+            <ul>
+              <li>尾張徳川家の下屋敷に起源する池泉回遊式の大名庭園</li>
+              <li>木曽の山間部や木曽三川の流れを凝縮した景観設計</li>
+              <li>隣接する徳川美術館には国宝「源氏物語絵巻」も</li>
+              <li>新緑・紅葉の季節は特におすすめ</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>JR中央本線「大曽根」駅 徒歩10分</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. MIRAI TOWER -->
+      <section>
+        <span class="kicker">栄 | ランドマーク</span>
+        <h2>中部電力 MIRAI TOWER</h2>
+        <div class="cols">
+          <div class="imgbox"><img class="tall" src="images/mirai-tower.jpg" alt="中部電力 MIRAI TOWER"></div>
+          <div class="txt">
+            <ul>
+              <li>1954年完成。日本で最初の集約電波塔（旧・名古屋テレビ塔）</li>
+              <li>2020年にリニューアル。地上90mの展望台から市街を一望</li>
+              <li>久屋大通公園やオアシス21とあわせて栄散策の拠点に</li>
+            </ul>
+            <p class="access"><span class="label">アクセス</span>地下鉄「栄」駅・「久屋大通」駅すぐ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 名古屋めし -->
+      <section>
+        <span class="kicker">食文化 | グルメ</span>
+        <h2>名古屋めしを食べつくす</h2>
+        <div class="cols">
+          <div class="imgbox"><img src="images/hitsumabushi.jpg" alt="ひつまぶし"></div>
+          <div class="txt">
+            <ul>
+              <li><strong>ひつまぶし</strong>：うなぎを「そのまま・薬味・お茶漬け」で3通りに味わう</li>
+              <li><strong>味噌カツ・味噌煮込みうどん</strong>：八丁味噌のコクが決め手</li>
+              <li><strong>手羽先・あんかけスパ・小倉トースト</strong>も外せない</li>
+              <li>喫茶店の「モーニング」文化は名古屋ならでは</li>
+            </ul>
+            <p class="access"><span class="label">ポイント</span>名古屋駅・栄に名店が集結。行列店は時間に余裕を</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. アクセス -->
+      <section>
+        <span class="kicker">モデルアクセス</span>
+        <h2>名古屋への行き方</h2>
+        <div class="access-cards">
+          <div class="card">
+            <h3>新幹線で</h3>
+            <p>東京 ― 名古屋：のぞみで約1時間40分<br>
+               新大阪 ― 名古屋：約50分</p>
+          </div>
+          <div class="card">
+            <h3>空路で</h3>
+            <p>中部国際空港（セントレア）から<br>
+               名鉄特急で名古屋駅まで最速28分</p>
+          </div>
+          <div class="card">
+            <h3>市内の移動</h3>
+            <p>地下鉄が便利。休日は1日乗車券<br>
+              「ドニチエコきっぷ」がお得</p>
+          </div>
+        </div>
+        <p class="note">所要時間は列車・曜日により変わります。最新情報は各社公式サイトでご確認ください。</p>
+      </section>
+
+      <!-- 13. まとめ -->
+      <section>
+        <span class="kicker">まとめ</span>
+        <h2>名古屋旅のモデルプラン</h2>
+        <ul class="lead big-list">
+          <li><strong>1日目</strong>：名古屋城 → 大須商店街（ランチ）→ 栄・MIRAI TOWERの夜景</li>
+          <li><strong>2日目</strong>：熱田神宮 → 名古屋港水族館 or リニア・鉄道館</li>
+          <li>余裕があれば徳川園・科学館をプラス。〆はもちろん名古屋めし</li>
+        </ul>
+        <p class="note">歴史・体験・グルメがコンパクトに詰まった街、それが名古屋です。</p>
+      </section>
+
+      <!-- 14. 写真クレジット -->
+      <section>
+        <h2 style="font-size:1.1em;">写真クレジット</h2>
+        <div class="credits">
+          <p>名古屋城 … Base64 <span class="lic">(CC BY-SA 3.0)</span></p>
+          <p>熱田神宮 … Bariston <span class="lic">(CC BY-SA 4.0)</span></p>
+          <p>大須観音 … Hyppolyte de Saint-Rambert <span class="lic">(CC BY 4.0)</span></p>
+          <p>名古屋市科学館 … 名古屋太郎 <span class="lic">(CC BY-SA 3.0)</span></p>
+          <p>リニア・鉄道館 … Minoru Umesako <span class="lic">(CC BY-SA 4.0)</span></p>
+          <p>名古屋港水族館 … Tomio344456 <span class="lic">(CC BY-SA 4.0)</span></p>
+          <p>徳川園 … Tomio344456 <span class="lic">(CC BY-SA 4.0)</span></p>
+          <p>ひつまぶし … Kanesue <span class="lic">(CC BY 2.0)</span></p>
+          <p>MIRAI TOWER … LMP 2001 <span class="lic">(CC BY-SA 4.0)</span></p>
+        </div>
+        <p class="note">すべての写真は Wikimedia Commons のフリーライセンス画像を使用しています。Built with Reveal.js.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.03,
+      minScale: 0.2,
+      maxScale: 1.6,
+      center: true,
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide'
+    });
+  </script>
+</body>
+</html>
